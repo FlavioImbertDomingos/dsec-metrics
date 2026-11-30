@@ -2,7 +2,7 @@
 # Application image: API, worker, migrations and CLI, selected by command.
 # Final stage: distroless, no shell, non-root, Python from python-build-standalone.
 
-FROM ghcr.io/astral-sh/uv:0.12.19-trixie-slim@sha256:c40e42de0e1516439b5139d7a214657dbffbbd3d2366661347efae7b8337c197 AS build
+FROM ghcr.io/astral-sh/uv:0.13.10-trixie-slim@sha256:8b48445a9a356d395bc87d0cc15d6a65e91e67424562f6de9fdcd6205ac3f040 AS build
 
 ENV UV_COMPILE_BYTECODE=1 \
     UV_LINK_MODE=copy \
@@ -43,7 +43,7 @@ RUN set -eu; for py in /opt/python/cpython-3.12*; do \
              "$py"/lib/python3.12/ensurepip "$py"/bin/pip*; \
     done
 
-FROM gcr.io/distroless/cc-debian13:nonroot@sha256:54df941ed0d06a1bd95ef5e0ce391fd8d9f94b64782dc9a60062727849ee3f97
+FROM gcr.io/distroless/cc-debian13:nonroot@sha256:29ee70762214fe8190cea04ef1c0a84a8365879e047ce8f911ae5a5ab2355fa2
 
 LABEL org.opencontainers.image.title="dsec-metrics" \
       org.opencontainers.image.description="dsec-metrics API, worker and CLI" \
